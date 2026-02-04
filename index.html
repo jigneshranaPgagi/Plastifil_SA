@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plastifil SA - AI-Powered Email Intelligence System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .slide {
+            min-height: 100vh;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Title and Conclusion slides - Blue gradient */
+        .slide-title, .slide-conclusion {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #0f172a 100%);
+            color: white;
+            text-align: center;
+        }
+
+        /* Content slides - Light background */
+        .slide-content {
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        .logo {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: white;
+            padding: 12px;
+            margin: 0 auto 2rem auto;
+            display: block;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #1e3c72;
+        }
+
+        .slide-title h2, .slide-conclusion h2 {
+            color: white;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #2a5298;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.85;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 1rem;
+            margin: 0 0.5rem 1rem 0.5rem;
+            font-weight: 600;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #1e3c72;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .problem-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .problem-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .problem-text {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-text {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .process-step {
+            flex: 1;
+            text-align: center;
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .process-step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: #1e3c72;
+            font-weight: bold;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #1e3c72;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .step-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-text {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .layers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .layer-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-top: 3px solid #1e3c72;
+        }
+
+        .layer-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .layer-text {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .tech-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .tech-category {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-list {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .timeline {
+            margin: 2rem 0;
+        }
+
+        .timeline-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #1e3c72;
+        }
+
+        .timeline-week {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-text {
+            color: #64748b;
+        }
+
+        .ai-banner {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .ai-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .ai-text {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .cta-text {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: transform 0.2s;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: white;
+            color: #1e3c72;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .checkmarks {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+        }
+
+        .checkmark {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .company-info {
+            text-align: center;
+            margin-top: 2rem;
+            opacity: 0.9;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .impact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-top: 3px solid #1e3c72;
+        }
+
+        .impact-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-label {
+            font-size: 1rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .problem-grid, .features-grid, .layers-grid, .impact-grid { 
+                grid-template-columns: 1fr; 
+            }
+            .process-steps { flex-direction: column; }
+            .process-step:not(:last-child)::after { 
+                content: '↓'; 
+                right: auto;
+                left: 50%;
+                top: auto;
+                bottom: -2rem;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Slide 1: Title -->
+    <div class="slide slide-title">
+        <div class="container">
+            <img src="./PGAGI_LOGO.png" alt="PG-AGI Logo" class="logo">
+            <div class="badge">✓ Microsoft Ecosystem Integration</div>
+            <h1>PLASTIFIL SA</h1>
+            <p class="subtitle">AI-Powered Email Intelligence System</p>
+            <p class="tagline">Transform email chaos into structured business intelligence with automated extraction, context resolution, and instant Teams-based insights—all within your secure Microsoft environment</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">AI</div>
+                    <div class="stat-label">Powered Extraction</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Microsoft Secure</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">7 Weeks</div>
+                    <div class="stat-label">Delivery Timeline</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: The Problem -->
+    <div class="slide slide-content">
+        <div class="container">
+            <h2>The Challenge</h2>
+            <p class="tagline">Critical business information is scattered across fragmented emails and attachments with no centralized intelligence</p>
+            <div class="stats-grid" style="margin-bottom: 2rem;">
+                <div class="stat-card">
+                    <div class="stat-number">5hrs</div>
+                    <div class="stat-label">weekly wasted searching emails manually</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">60%</div>
+                    <div class="stat-label">of critical details buried in attachments</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100s</div>
+                    <div class="stat-label">of emails with fragmented information</div>
+                </div>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">📧</div>
+                    <div class="problem-title">Lost Business Data</div>
+                    <div class="problem-text">Order details, product codes, quantities, and customer information scattered across email threads and attachments with no unified view</div>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">🔍</div>
+                    <div class="problem-title">Manual Search Hell</div>
+                    <div class="problem-text">Employees spend hours digging through inboxes to find customer info, supplier updates, delivery dates, or critical order specifications</div>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">💾</div>
+                    <div class="problem-title">No Single Source of Truth</div>
+                    <div class="problem-text">Critical business information exists only in fragmented email conversations with no structured, searchable database or repository</div>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">⏰</div>
+                    <div class="problem-title">Delayed Decisions</div>
+                    <div class="problem-text">Teams waste valuable time reconstructing context from multiple emails instead of making fast, data-driven business decisions</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Solution Overview -->
+    <div class="slide slide-content">
+        <div class="container">
+            <h2>Meet Plastifil SA Intelligence System</h2>
+            <p class="tagline">Automated email processing with AI extraction, context resolution, and instant Teams chatbot access</p>
+            <div class="ai-banner">
+                <div class="ai-title">"I found the complete order details from 3 different emails and 2 attachments... The delivery date is confirmed for next Tuesday."</div>
+                <div class="ai-text">— Your Plastifil SA Chatbot, instantly retrieving structured business intelligence</div>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <div class="feature-title">Automatic Email Processing</div>
+                    <div class="feature-text">AI reads every incoming and sent email from your 3 official accounts, extracting customer details, product codes, quantities, categories, and summaries without manual intervention</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <div class="feature-title">Smart Attachment Analysis</div>
+                    <div class="feature-text">Azure AI Document Intelligence uses OCR to automatically extract missing information from PDFs, invoices, purchase orders, and scanned documents</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <div class="feature-title">Context Resolution Engine</div>
+                    <div class="feature-text">Automatically links related emails from the same conversation thread to reconstruct complete business records from fragmented, multi-email discussions</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <div class="feature-title">Microsoft Teams Chatbot</div>
+                    <div class="feature-text">Ask questions in natural language directly in Teams and receive instant, accurate, source-backed answers from your structured business data repository</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: How It Works -->
+    <div class="slide slide-content">
+        <div class="container">
+            <h2>How It Works</h2>
+            <p class="tagline">Fully automated intelligence pipeline within your Microsoft ecosystem</p>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Ingest</div>
+                    <div class="step-text">Microsoft Graph API auto-detects emails from your 3 accounts, capturing content, metadata, and attachments</div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Extract</div>
+                    <div class="step-text">Azure OpenAI extracts business fields from email bodies; Azure Document Intelligence processes attachments via OCR</div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Resolve</div>
+                    <div class="step-text">Context engine searches previous emails from same thread to fill missing fields and complete records</div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Index</div>
+                    <div class="step-text">Finalized records stored in Azure SQL and indexed in Azure AI Search for instant retrieval</div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">5</div>
+                    <div class="step-title">Query</div>
+                    <div class="step-text">Ask questions in Teams chatbot—get accurate answers with source email references in seconds</div>
+                </div>
+            </div>
+            <div style="background: white; padding: 2rem; border-radius: 12px; margin-top: 2rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                <h3>🔒 Enterprise Privacy & Security</h3>
+                <p style="color: #64748b;">All data remains within your Microsoft environment—Azure AD authentication, role-based access control, end-to-end encryption, and complete compliance assurance</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: System Architecture -->
+    <div class="slide slide-content">
+        <div class="container">
+            <h2>Modular System Architecture</h2>
+            <p class="tagline">Four specialized layers working together for intelligent email processing</p>
+            <div class="layers-grid">
+                <div class="layer-card">
+                    <div class="layer-title">📨 Email Ingestion Layer</div>
+                    <div class="layer-text">Microsoft Graph API triggers on new emails from your 3 official accounts. Captures full content, sender/receiver, timestamps, conversation IDs, and attachments. Stores raw data in Azure Blob Storage with metadata in Azure SQL for complete traceability</div>
+                </div>
+                <div class="layer-card">
+                    <div class="layer-title">🧠 AI Extraction & Processing Layer</div>
+                    <div class="layer-text">Azure OpenAI analyzes email bodies to extract customer, product codes, quantities, categories, and summaries with confidence scores. Azure Document Intelligence processes attachments using OCR when fields are missing. Context resolution searches previous emails to complete records</div>
+                </div>
+                <div class="layer-card">
+                    <div class="layer-title">🗄️ Finalization & Indexing Layer</div>
+                    <div class="layer-text">Final Record Builder consolidates data into single structured business records. Only records meeting completeness and confidence thresholds are stored in Azure SQL. Azure AI Search indexes finalized records for fast, accurate chatbot retrieval</div>
+                </div>
+                <div class="layer-card">
+                    <div class="layer-title">💬 Teams Chatbot & User Layer</div>
+                    <div class="layer-text">Microsoft Teams chatbot built on Bot Framework interprets natural-language questions. Queries Azure SQL and AI Search index to generate clear, human-readable responses. Every answer grounded in actual email data with source references for trust and verification</div>
+                </div>
+            </div>
+            <div style="background: white; padding: 2rem; border-radius: 12px; margin-top: 2rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                <h3>⚡ Event-Driven Processing</h3>
+                <p style="color: #64748b;">Azure Functions orchestrate conditional workflows—attachment processing, missing field detection, context resolution—with reliable retry handling via Logic Apps for maximum reliability</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Technology Stack -->
+    <div class="slide slide-content">
+        <div class="container">
+            <h2>Enterprise Microsoft Technology Stack</h2>
+            <p class="tagline">Production-ready Azure services for security, scalability, and compliance</p>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <div class="tech-category">Email Integration</div>
+                    <div class="tech-list">Microsoft Graph API<br>Azure Functions<br>Azure Logic Apps</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-category">AI Intelligence</div>
+                    <div class="tech-list">Azure OpenAI<br>Azure AI Document Intelligence<br>Azure AI Search</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-category">Data Storage</div>
+                    <div class="tech-list">Azure SQL Database<br>Azure Blob Storage<br>Structured Indexing</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-category">User Interface</div>
+                    <div class="tech-list">Microsoft Teams<br>Azure Bot Service<br>Bot Framework SDK</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-category">Security</div>
+                    <div class="tech-list">Azure Active Directory<br>Azure Key Vault<br>RBAC & Encryption</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-category">Monitoring</div>
+                    <div class="tech-list">Azure Monitor<br>Application Insights<br>Alert Configuration</div>
+                </div>
+            </div>
+            <div class="features-grid" style="margin-top: 3rem;">
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <div class="feature-title">Complete Data Isolation</div>
+                    <div class="feature-text">All processing occurs within your Microsoft Azure environment—no data leaves your secure tenant, ensuring compliance with enterprise privacy and regulatory requirements</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Production Monitoring</div>
+                    <div class="feature-text">Azure Monitor tracks email ingestion success/failure, extraction accuracy, context resolution performance, and chatbot response times with automated failure alerts</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Implementation Timeline & Impact -->
+    <div class="slide slide-content">
+        <div class="container">
+            <h2>7-Week Agile Delivery Timeline</h2>
+            <p class="tagline">Transparent milestones from foundation to production deployment</p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-week">Week 1: Setup & Foundation</div>
+                    <div class="timeline-text">Finalize extraction rules and email accounts, design system architecture and data flows, initialize Azure backend with core services, set up database schemas for metadata and business records</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-week">Week 2: Email Ingestion & Storage</div>
+                    <div class="timeline-text">Integrate Microsoft Graph API for email detection, build email ingestion agent with full content capture, implement Azure Blob Storage for raw emails and attachments, validate ingestion reliability and deduplication</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-week">Week 3: Field Extraction & OCR</div>
+                    <div class="timeline-text">Deploy Azure OpenAI for email body extraction with confidence scoring, implement Azure Document Intelligence for attachment OCR processing, build data merge logic combining email and document sources, conduct accuracy reviews with real examples</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-week">Week 4: Context Resolution</div>
+                    <div class="timeline-text">Implement conversation linking across email threads, build iterative context matching to search previous emails, develop completeness evaluation and record confidence scoring, test multi-email fragmentation scenarios</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-week">Week 5: Finalization & Indexing</div>
+                    <div class="timeline-text">Create Final Business Record Builder agent, store structured data in Azure SQL with full traceability, build Azure AI Search index for fast retrieval, validate data quality standards and completeness thresholds</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-week">Week 6: Teams Chatbot Experience</div>
+                    <div class="timeline-text">Deploy Microsoft Teams chatbot on Bot Framework, implement natural-language query and response logic, enable source-backed answers with email references, enforce Azure AD authentication and role-based access control</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-week">Week 7: Testing & Delivery</div>
+                    <div class="timeline-text">Conduct end-to-end system testing from email to chatbot, optimize performance and reliability for daily email volume, complete secure Azure production deployment, deliver full documentation and team training handover</div>
+                </div>
+            </div>
+            <h2 style="margin-top: 3rem;">The Impact</h2>
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-number">80%</div>
+                    <div class="impact-label">reduction in manual email searching time</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number">5hrs</div>
+                    <div class="impact-label">saved weekly per employee on average</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number">100%</div>
+                    <div class="impact-label">data stays in Microsoft secure ecosystem</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Call to Action -->
+    <div class="slide slide-conclusion">
+        <div class="container">
+            <img src="./PGAGI_LOGO.png" alt="PG-AGI Logo" class="logo">
+            <h2>Transform Email Chaos Into Business Intelligence</h2>
+            <p class="cta-text">Stop losing critical information in email threads—let AI extract, organize, and deliver insights automatically within your secure Microsoft environment</p>
+            <div class="cta-buttons">
+                <a href="https://pgagi.in/"class="btn btn-primary">Schedule Demo</a>
+                <a href="https://docs.google.com/document/d/1Kns44AJzFj9BcRE7rNUg_b_HCOBXbkerMgMMCjO3AWA/edit?usp=sharing" class="btn btn-secondary">Review Full Proposal</a>
+            </div>
+            <div class="checkmarks">
+                <div class="checkmark">✓ 7-Week Delivery</div>
+                <div class="checkmark">✓ Microsoft Ecosystem</div>
+                <div class="checkmark">✓ Enterprise Security</div>
+                <div class="checkmark">✓ AI-Powered Intelligence</div>
+            </div>
+            <div class="company-info">
+                <h3 style="color: white; font-size: 1.5rem; margin-bottom: 0.5rem;">PG-AGI</h3>
+                <p style="font-size: 1rem;">Pioneering AI Solutions for Business Intelligence</p>
+                <p style="font-size: 0.9rem; margin-top: 1rem;">Contact us for a personalized walkthrough and technical deep-dive</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
